@@ -1,21 +1,16 @@
 using System;
+using System.Collections.Generic;
+using System.Globalization;
 
 namespace ExerciseTrackingApp
 {
-    public class Activity
+    public class Activity(string date, int minutes)
     {
-        private string _date;
-        private int _minutes;
-
-        public Activity(string date, int minutes)
-        {
-            _date = date;
-            _minutes = minutes;
-        }
-
+        private readonly string _date = date;
+        private readonly int _minutes = minutes;
 
         public string Date => _date;
-        public string Minutes => _minutes;
+        public int Minutes => _minutes;
 
         public virtual string GetActivityName()
         {
@@ -61,14 +56,9 @@ namespace ExerciseTrackingApp
     }
 
 
-    public class Running : Activity
+    public class Running(string date, int minutes, double distance) : Activity(date, minutes)
     {
-        private double _distance;
-
-        public Running(string date, int minutes, double distance) : base(date, minutes)
-        {
-            _distance = distance;
-        }
+        private readonly double _distance = distance;
 
         public override string GetActivityName()
         {
@@ -88,7 +78,7 @@ namespace ExerciseTrackingApp
             {
                 return 0.0;
             }
-            return (_distance / Minutes) * 60.0;
+            return _distance / Minutes * 60.0;
         }
 
 
@@ -103,13 +93,9 @@ namespace ExerciseTrackingApp
     }
 
 
-    public class Cycling : Activity
+    public class Cycling(string date, int minutes, double speed) : Activity(date, minutes)
     {
-        private double _speed;
-        public Cycling(string date, int minutes, double speed) : base(date, minutes)
-        {
-            _speed = speed;
-        }
+        private readonly double _speed = speed;
 
         public override string GetActivityName()
         {
@@ -140,14 +126,9 @@ namespace ExerciseTrackingApp
     }
 
 
-    public class Swimming : Activity
+    public class Swimming(string date, int minutes, int laps) : Activity(date, minutes)
     {
-        private int _laps;
-
-        public Swimming(string date, int minutes, int laps) : base(date, minutes)
-        {
-            _laps = laps;
-        }
+        private readonly int _laps = laps;
 
 
         public override string GetActivityName()
